@@ -1,0 +1,33 @@
+<nav class="navbar">
+  <!-- LEFT: Logo + site name -->
+  <div class="navbar-left">
+    <a routerLink="/" class="navbar-brand">
+      <span class="navbar-title">🍕 FakeRestaurant</span>
+    </a>
+  </div>
+
+  <!-- RIGHT: Auth buttons or user info -->
+  <div class="navbar-right">
+    <ng-container *ngIf="!currentUser; else loggedIn">
+      <button class="btn-signin" (click)="openSignIn()">Sign In</button>
+      <button class="btn-signup" (click)="openSignUp()">Sign Up</button>
+    </ng-container>
+
+    <ng-template #loggedIn>
+      <span class="welcome-text">Hello, {{ currentUser?.firstName }}!</span>
+      <button class="btn-admin" *ngIf="auth.isAdmin" routerLink="/admin">Admin Panel</button>
+      <button class="btn-logout" (click)="logout()">Logout</button>
+    </ng-template>
+  </div>
+</nav>
+
+<!-- Modal Overlay (blurred background) -->
+<div class="modal-overlay" *ngIf="showModal" (click)="closeModal()">
+  <div class="modal-container" (click)="$event.stopPropagation()">
+    <app-auth-modal
+      [mode]="modalMode"
+      (close)="closeModal()"
+      (switchMode)="switchMode($event)">
+    </app-auth-modal>
+  </div>
+</div>

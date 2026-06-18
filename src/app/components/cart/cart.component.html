@@ -1,0 +1,48 @@
+<div class="cart-container">
+  <div class="cart-header">
+    <h1>🛒 Shopping Cart</h1>
+    <button class="back-btn" (click)="goBack()">
+      ← Back to Menu
+    </button>
+  </div>
+
+  <div *ngIf="cartItems.length > 0; else emptyCart">
+    <div class="cart-items">
+      <div class="cart-item" *ngFor="let item of cartItems">
+        <img [src]="item.product?.image" [alt]="item.product?.name" class="cart-item-image">
+        <div class="cart-item-details">
+          <h3 class="cart-item-name">{{item.product?.name}}</h3>
+          <p class="cart-item-price">{{item.price}} ₾</p>
+        </div>
+        <div class="cart-item-actions">
+          <div class="quantity-controls">
+            <button class="quantity-btn" (click)="decreaseQuantity(item)" [disabled]="item.quantity <= 1">-</button>
+            <span class="quantity-display">{{item.quantity}}</span>
+            <button class="quantity-btn" (click)="increaseQuantity(item)">+</button>
+          </div>
+         <button class="remove-btn" (click)="removeItem(item.product.id)">Remove</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="cart-summary">
+      <div class="cart-total">
+        <span>Total:</span>
+        <span>{{getTotalPrice()}} ₾</span>
+      </div>
+      <button class="checkout-btn" (click)="checkout()">
+        Proceed to Checkout
+      </button>
+    </div>
+  </div>
+
+  <ng-template #emptyCart>
+    <div class="empty-cart">
+      <h2>Your cart is empty</h2>
+      <p>Add some delicious items to get started!</p>
+      <button class="shop-now-btn" (click)="goBack()">
+        Start Shopping
+      </button>
+    </div>
+  </ng-template>
+</div>

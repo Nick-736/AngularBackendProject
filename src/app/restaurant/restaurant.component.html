@@ -1,0 +1,158 @@
+<div class="restaurant-container">
+  <button class="floating-cart-btn" (click)="goToCart()">
+    🛒
+    <span class="cart-badge" *ngIf="cartCount > 0">{{cartCount}}</span>
+  </button>
+
+  <div class="logo-section">
+    <h1 class="logo-text">🍕 FakeRestaurant</h1>
+    <p class="logo-tagline">Fresh Food, Great Taste</p>
+  </div>
+
+  <div class="header">
+    <h1>Our Delicious Menu</h1>
+    <p>Choose your favorite dishes</p>
+  </div>
+
+  <div class="content-wrapper">
+    <aside class="filter-card">
+      <div class="filter-header">
+        <span class="filter-icon">🎯</span>
+        <h3>Filters</h3>
+      </div>
+
+      <!-- Dietary Filters -->
+      <div class="filter-section">
+        <label class="filter-label">Dietary Options</label>
+        <div class="checkbox-group">
+          <label class="checkbox-label">
+            <input type="checkbox" [(ngModel)]="vegetarian" (change)="applyDietaryFilters()">
+            <span>🥗 Vegetarian Only</span>
+          </label>
+          <label class="checkbox-label">
+            <input type="checkbox" [(ngModel)]="nuts" (change)="applyDietaryFilters()">
+            <span>🥜 Contains Nuts</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Spiciness Filter -->
+      <div class="filter-section">
+        <label class="filter-label">Spiciness Level (0-5)</label>
+        <input 
+          type="number" 
+          class="price-input" 
+          placeholder="0 = Any" 
+          [(ngModel)]="spiciness" 
+          min="0" 
+          max="5"
+          (change)="applyDietaryFilters()">
+        <small style="color: #666; font-size: 12px;">0 = show all, 1-5 = specific level</small>
+      </div>
+
+      <div class="filter-divider"></div>
+
+      <!-- Price Filter -->
+      <div class="filter-section">
+        <label class="filter-label">Price Range (₾)</label>
+        <div class="price-input-group">
+          <div class="input-wrapper">
+            <span class="currency-symbol">₾</span>
+            <input 
+              type="number" 
+              class="price-input" 
+              placeholder="Min" 
+              [(ngModel)]="minPrice" 
+              min="0"
+              step="0.01">
+          </div>
+          <div class="input-wrapper">
+            <span class="currency-symbol">₾</span>
+            <input 
+              type="number" 
+              class="price-input" 
+              placeholder="Max" 
+              [(ngModel)]="maxPrice" 
+              min="0"
+              step="0.01">
+          </div>
+        </div>
+      </div>
+
+      <button class="filter-btn" (click)="filterByPrice()">
+        Apply Price Filter
+      </button>
+
+      <button class="clear-filter-btn" (click)="clearPriceFilter()" *ngIf="isPriceFilterActive">
+        Clear Price Filter
+      </button>
+
+      <div class="active-filter" *ngIf="isPriceFilterActive">
+        <span>✓ Price Filter Active</span>
+        <span *ngIf="minPrice !== null && maxPrice !== null">₾{{minPrice}} - ₾{{maxPrice}}</span>
+        <span *ngIf="minPrice !== null && maxPrice === null">From ₾{{minPrice}}</span>
+        <span *ngIf="minPrice === null && maxPrice !== null">Up to ₾{{maxPrice}}</span>
+      </div>
+
+      <div class="filter-divider"></div>
+
+      <div class="filter-info">
+        💡 Dietary filters apply automatically<br>
+        💰 Enter price range and click Apply
+      </div>
+
+      <div class="filter-summary" *ngIf="filteredProducts.length > 0">
+        Showing {{filteredProducts.length}} product<span *ngIf="filteredProducts.length !== 1">s</span>
+      </div>
+    </aside>
+
+    <div class="main-content">
+      <nav class="categories-nav">
+        <div class="categories-container">
+          <button 
+            class="category-btn all-btn"
+            [class.active]="selectedCategoryId === null"
+            (click)="showAllProducts()">
+            ✨ All Products
+          </button>
+
+          <button 
+            *ngFor="let category of categories" 
+            class="category-btn"
+            [class.active]="selectedCategoryId === category.id"
+            (click)="selectCategory(category.id)">
+            {{category.name}}
+          </button>
+        </div>
+      </nav>
+
+      <div class="productsMainDiv">
+        <div class="product" *ngFor="let product of filteredProducts">
+          <div class="product-image-container">
+            <img [src]="product.image" [alt]="product.name">
+          </div>
+          <div class="product-info">
+            <h3>{{product.name}}</h3>
+            <p class="product-description" *ngIf="product.description">
+              {{product.description}}
+            </p>
+            <div class="product-price">
+              <span>{{product.price}} ₾</span>
+            </div>
+            <button class="add-to-cart-btn" (click)="addToCart(product.id, product.price)">
+              🛒 Add to Cart
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="empty-state" *ngIf="filteredProducts.length === 0">
+        <h2>No products found</h2>
+        <p>Try adjusting your filters</p>
+        <button class="filter-btn" (click)="showAllProducts()" style="margin-top: 20px;">
+          Show All Products
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

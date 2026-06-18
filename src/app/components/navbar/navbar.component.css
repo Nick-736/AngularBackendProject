@@ -1,0 +1,128 @@
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 32px;
+  background: #ffffff;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.navbar-left {
+  display: flex;
+  align-items: center;
+}
+
+.navbar-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+}
+
+.navbar-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #ff6b35;
+  background: linear-gradient(135deg, #ff6b35, #f7931e);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin: 0;
+  transition: transform 0.2s ease;
+}
+
+.navbar-brand:hover .navbar-title {
+  transform: scale(1.05);
+}
+
+.navbar-title {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #5a67d8;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+.navbar-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.welcome-text {
+  font-size: 0.9rem;
+  color: #555;
+  font-weight: 500;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+.btn-signin,
+.btn-signup,
+.btn-admin,
+.btn-logout {
+  padding: 8px 20px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: all 0.2s ease;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+.btn-signin {
+  background: transparent;
+  color: #5a67d8;
+  border: 2px solid #5a67d8;
+}
+.btn-signin:hover {
+  background: #5a67d8;
+  color: white;
+}
+
+.btn-signup {
+  background: #5a67d8;
+  color: white;
+}
+.btn-signup:hover {
+  background: #4c58c8;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(90, 103, 216, 0.35);
+}
+
+.btn-admin {
+  background: #48bb78;
+  color: white;
+}
+.btn-admin:hover { background: #38a169; }
+
+.btn-logout {
+  background: #fc8181;
+  color: white;
+}
+.btn-logout:hover { background: #f56565; }
+
+/* ── Modal overlay ── */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(7px);
+  -webkit-backdrop-filter: blur(7px);
+  z-index: 999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: fadeIn 0.2s ease;
+}
+
+.modal-container {
+  position: relative;
+  z-index: 1000;
+  animation: slideUp 0.25s ease;
+}
+
+@keyframes fadeIn  { from { opacity: 0; } to { opacity: 1; } }
+@keyframes slideUp { from { transform: translateY(20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }

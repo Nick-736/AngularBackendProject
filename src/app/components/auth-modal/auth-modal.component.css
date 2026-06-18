@@ -1,0 +1,137 @@
+.modal-card {
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 36px 40px 32px;
+  width: 440px;
+  max-width: 95vw;
+  position: relative;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.18);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* ── Close button ─────────────────────────────────────────── */
+.close-btn {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  background: #f5f5f5;
+  border: none;
+  font-size: 1rem;
+  cursor: pointer;
+  color: #999;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+}
+.close-btn:hover { background: #ececec; color: #333; }
+
+/* ── Headings ─────────────────────────────────────────────── */
+.modal-title {
+  font-size: 1.55rem;
+  font-weight: 700;
+  color: #2c3e50;
+  margin: 0 0 4px;
+}
+
+/* ── Form layout ──────────────────────────────────────────── */
+.form-row {
+  display: flex;
+  gap: 14px;
+}
+
+.form-group {
+  flex: 1;
+  margin-bottom: 16px;
+}
+
+.form-group label {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #4a5568;
+  margin-bottom: 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+
+.form-input {
+  width: 100%;
+  padding: 11px 14px;
+  border: 2px solid #e2e8f0;
+  border-radius: 10px;
+  font-size: 0.95rem;
+  color: #2c3e50;
+  transition: border-color 0.2s;
+  box-sizing: border-box;
+  outline: none;
+  font-family: inherit;
+}
+.form-input:focus    { border-color: #5a67d8; }
+.form-input.input-error { border-color: #fc8181; background: #fff5f5; }
+
+/* ── Password mismatch hint ───────────────────────────────── */
+.mismatch-msg {
+  color: #e53e3e;
+  font-size: 0.78rem;
+  margin-top: 5px;
+  display: block;
+}
+
+/* ── Error banner ─────────────────────────────────────────── */
+.error-msg {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #fff5f5;
+  border: 1px solid #feb2b2;
+  color: #c53030;
+  padding: 10px 14px;
+  border-radius: 9px;
+  font-size: 0.85rem;
+  margin-bottom: 14px;
+}
+.error-icon { font-size: 0.9rem; }
+
+/* ── Submit button ────────────────────────────────────────── */
+.submit-btn {
+  width: 100%;
+  padding: 13px;
+  background: #5a67d8;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  margin-bottom: 18px;
+  font-family: inherit;
+}
+.submit-btn:hover:not(:disabled) {
+  background: #4c58c8;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(90, 103, 216, 0.35);
+}
+.submit-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* ── Switch link ──────────────────────────────────────────── */
+.switch-text {
+  text-align: center;
+  font-size: 0.88rem;
+  color: #718096;
+  margin: 0;
+}
+.switch-link {
+  color: #5a67d8;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+}
+.switch-link:hover { text-decoration: underline; }
