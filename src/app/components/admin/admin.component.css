@@ -5,7 +5,7 @@
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
-/* ── Header ──────────────────────────────────────────────── */
+
 .admin-header {
   display: flex;
   justify-content: space-between;
@@ -37,7 +37,7 @@
 }
 .back-btn:hover { background: #e2e8f0; }
 
-/* ── Stats cards ─────────────────────────────────────────── */
+
 .stats-row {
   display: flex;
   gap: 16px;
@@ -56,7 +56,7 @@
 .stat-number { font-size: 1.8rem; font-weight: 700; color: #5a67d8; }
 .stat-label  { font-size: 0.82rem; color: #9aa0aa; font-weight: 500; text-transform: uppercase; letter-spacing: 0.5px; }
 
-/* ── Table ───────────────────────────────────────────────── */
+
 .table-wrapper {
   overflow-x: auto;
   border-radius: 16px;
@@ -95,7 +95,7 @@
 .td-date  { color: #a0aec0; font-size: 0.85rem; white-space: nowrap; }
 .td-actions { display: flex; gap: 8px; align-items: center; }
 
-/* ── Badges ──────────────────────────────────────────────── */
+
 .badge {
   display: inline-block;
   padding: 4px 12px;
@@ -108,7 +108,7 @@
 .badge-admin { background: #e9d8fd; color: #553c9a; }
 .badge-user  { background: #bee3f8; color: #2b6cb0; }
 
-/* ── Action buttons ──────────────────────────────────────── */
+
 .btn-promote, .btn-delete {
   padding: 6px 14px;
   border: none;
@@ -124,7 +124,7 @@
 .btn-delete  { background: #fed7d7; color: #c53030; }
 .btn-delete:hover  { background: #feb2b2; }
 
-/* ── States ──────────────────────────────────────────────── */
+
 .loading { text-align: center; padding: 50px; color: #a0aec0; font-size: 1rem; }
 .error-msg {
   background: #fff5f5;

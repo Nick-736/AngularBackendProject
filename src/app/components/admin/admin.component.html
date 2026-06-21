@@ -7,11 +7,11 @@
     <button class="back-btn" routerLink="/">← Back to Menu</button>
   </div>
 
-  <!-- Loading / Error states -->
+
   <div class="loading" *ngIf="loading">Loading users...</div>
   <div class="error-msg" *ngIf="error">⚠ {{ error }}</div>
 
-  <!-- Stats card -->
+  
   <div class="stats-row" *ngIf="!loading && users.length > 0">
     <div class="stat-card">
       <span class="stat-number">{{ users.length }}</span>
@@ -27,7 +27,7 @@
     </div>
   </div>
 
-  <!-- Users table -->
+  
   <div class="table-wrapper" *ngIf="!loading && users.length > 0">
     <table class="users-table">
       <thead>

@@ -11,13 +11,12 @@ export class AuthModalComponent {
   @Output() close      = new EventEmitter<void>();
   @Output() switchMode = new EventEmitter<'signin' | 'signup'>();
 
-  // ── Sign In ──────────────────────────────────────────────────────────────
   loginEmail    = '';
   loginPassword = '';
   loginError    = '';
   loginLoading  = false;
 
-  // ── Sign Up ──────────────────────────────────────────────────────────────
+ 
   firstName       = '';
   lastName        = '';
   signupEmail     = '';
@@ -61,6 +60,10 @@ export class AuthModalComponent {
     this.signupError = '';
     if (!this.firstName || !this.lastName || !this.signupEmail || !this.signupPassword || !this.confirmPassword) {
       this.signupError = 'Please fill in all fields';
+      return;
+    }
+    if (!this.signupEmail.includes('@')) {
+      this.signupError = '⚠ Please enter a valid email address with @';
       return;
     }
     if (this.passwordMismatch) {

@@ -1,12 +1,11 @@
 <nav class="navbar">
-  <!-- LEFT: Logo + site name -->
   <div class="navbar-left">
     <a routerLink="/" class="navbar-brand">
       <span class="navbar-title">🍕 FakeRestaurant</span>
     </a>
   </div>
 
-  <!-- RIGHT: Auth buttons or user info -->
+
   <div class="navbar-right">
     <ng-container *ngIf="!currentUser; else loggedIn">
       <button class="btn-signin" (click)="openSignIn()">Sign In</button>
@@ -21,7 +20,7 @@
   </div>
 </nav>
 
-<!-- Modal Overlay (blurred background) -->
+
 <div class="modal-overlay" *ngIf="showModal" (click)="closeModal()">
   <div class="modal-container" (click)="$event.stopPropagation()">
     <app-auth-modal

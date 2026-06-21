@@ -9,7 +9,7 @@
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
-/* ── Close button ─────────────────────────────────────────── */
+
 .close-btn {
   position: absolute;
   top: 14px;
@@ -29,7 +29,7 @@
 }
 .close-btn:hover { background: #ececec; color: #333; }
 
-/* ── Headings ─────────────────────────────────────────────── */
+
 .modal-title {
   font-size: 1.55rem;
   font-weight: 700;
@@ -37,7 +37,7 @@
   margin: 0 0 4px;
 }
 
-/* ── Form layout ──────────────────────────────────────────── */
+
 .form-row {
   display: flex;
   gap: 14px;
@@ -73,7 +73,7 @@
 .form-input:focus    { border-color: #5a67d8; }
 .form-input.input-error { border-color: #fc8181; background: #fff5f5; }
 
-/* ── Password mismatch hint ───────────────────────────────── */
+
 .mismatch-msg {
   color: #e53e3e;
   font-size: 0.78rem;
@@ -81,7 +81,7 @@
   display: block;
 }
 
-/* ── Error banner ─────────────────────────────────────────── */
+
 .error-msg {
   display: flex;
   align-items: center;
@@ -96,7 +96,7 @@
 }
 .error-icon { font-size: 0.9rem; }
 
-/* ── Submit button ────────────────────────────────────────── */
+
 .submit-btn {
   width: 100%;
   padding: 13px;
@@ -121,7 +121,7 @@
   cursor: not-allowed;
 }
 
-/* ── Switch link ──────────────────────────────────────────── */
+
 .switch-text {
   text-align: center;
   font-size: 0.88rem;

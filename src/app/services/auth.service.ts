@@ -23,7 +23,6 @@ export class AuthService {
   public currentUser$ = this.userSubject.asObservable();
 
   constructor(private http: HttpClient) {
-    // Restore session from localStorage on page load
     const stored = localStorage.getItem('user');
     if (stored) this.userSubject.next(JSON.parse(stored));
   }

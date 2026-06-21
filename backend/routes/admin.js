@@ -3,7 +3,7 @@ const router  = express.Router();
 const { protect, adminOnly } = require('../middleware/authMiddleware');
 const User = require('../models/User');
 
-// GET /api/admin/users — list all users
+
 router.get('/users', protect, adminOnly, async (req, res) => {
   try {
     const users = await User.find({}, '-password').sort({ createdAt: -1 });
@@ -13,7 +13,7 @@ router.get('/users', protect, adminOnly, async (req, res) => {
   }
 });
 
-// DELETE /api/admin/users/:id — delete a user
+
 router.delete('/users/:id', protect, adminOnly, async (req, res) => {
   try {
     await User.findByIdAndDelete(req.params.id);
@@ -23,7 +23,7 @@ router.delete('/users/:id', protect, adminOnly, async (req, res) => {
   }
 });
 
-// PATCH /api/admin/users/:id/role — change user role
+
 router.patch('/users/:id/role', protect, adminOnly, async (req, res) => {
   try {
     const user = await User.findByIdAndUpdate(

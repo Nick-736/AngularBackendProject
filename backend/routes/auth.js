@@ -4,7 +4,7 @@ const bcrypt  = require('bcryptjs');
 const jwt     = require('jsonwebtoken');
 const User    = require('../models/User');
 
-// ─── POST /api/auth/signup ───────────────────────────────────────────────────
+
 router.post('/signup', async (req, res) => {
   try {
     const { firstName, lastName, email, password } = req.body;
@@ -37,7 +37,6 @@ router.post('/signup', async (req, res) => {
   }
 });
 
-// ─── POST /api/auth/login ────────────────────────────────────────────────────
 router.post('/login', async (req, res) => {
   try {
     const { email, password } = req.body;

@@ -8,7 +8,7 @@ import { AppComponent } from './app.component';
 import { RestaurantComponent } from './restaurant/restaurant.component';
 import { CartComponent } from './components/cart/cart.component';
 
-// ── New additions ──────────────────────────────────────────────────────────
+
 import { NavbarComponent }    from './components/navbar/navbar.component';
 import { AuthModalComponent } from './components/auth-modal/auth-modal.component';
 import { AdminComponent }     from './components/admin/admin.component';
